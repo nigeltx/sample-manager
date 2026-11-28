@@ -60,3 +60,20 @@ def test_rename_card_samples_to_ids(env):
     again, _ = rename_batch(card, ["SAMPLES/PAID/MARS/808/DRUMS/KICK/KK0007_BD_808_01.WAV"],
                             {"samples/paid/mars/808/drums/kick/kk0007_bd_808_01.wav": "k"}, labels)
     assert again is None                                                       # already named
+
+
+def test_index_for_studio_manager(tmp_path):
+    """1.1: _Sample Manager\\index.json lists every listed sample with its ID, for Studio Manager's song cards."""
+    import json
+    from dsm.library import index
+    db = LibraryDB(str(tmp_path / "l.db"))
+    db.upsert([_row("Paid/V/Kick_A.wav", "a"), _row("Paid/V/Fun_Hat.wav", "h", frames=40000)])
+    db.refresh_types()
+    db.refresh_view()
+    root = tmp_path / "Samples"
+    root.mkdir()
+    assert index.write(db, str(root))
+    data = json.load(open(index.path(str(root)), encoding="utf-8"))
+    assert data["format"] == "sample-manager-index"
+    got = {s["id"]: (s["label"], s["file"]) for s in data["samples"]}
+    assert got == {"KK0001": ("KK0001 Kick A", "Paid/V/Kick_A.wav"), "HO0001": ("HO0001 Fun Hat", "Paid/V/Fun_Hat.wav")}

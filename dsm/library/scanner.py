@@ -117,6 +117,8 @@ def scan(db: LibraryDB, root: str, progress=None) -> dict:
     db.adopt_old_user_types()
     out["listed"] = db.refresh_view()
     save_fingerprints(db, root)
+    from dsm.library import index
+    index.write(db, root)                  # Studio Manager reads the IDs from here (1.1)
     if progress:
         progress(len(files), len(files), "")
     return out

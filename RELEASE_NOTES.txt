@@ -1,3 +1,10 @@
+Sample Manager. Version 1.1.0 — a sample list for Studio Manager.
+
+Download the SampleManager-Setup .exe below and run it; it updates the installed app in place.
+
+- After every scan the app now keeps a list of every sample with its ID in the library (_Sample Manager ›
+  index.json). Studio Manager's Songs section reads it to put sample IDs on a song card. Nothing else changes.
+
 Sample Manager. Version 1.0.0.
 
 Download the SampleManager-Setup .exe below and run it; it updates the version you have.
