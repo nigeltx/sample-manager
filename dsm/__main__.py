@@ -20,6 +20,14 @@ def main() -> int:
     app.setStyle("Fusion")
     w = MainWindow(Settings.load())
     w.show()
+    import os
+    from PySide6.QtWidgets import QMessageBox
+    from dsm.settings import app_dir
+    moved = os.path.join(os.path.dirname(app_dir()), "StudioManager", "Samples", "library.db")
+    if os.path.exists(moved):             # 1.1.1: Studio Manager 0.6 has its own copy of this library
+        QMessageBox.information(w, APP_NAME, "Samples has moved into Studio Manager (its SAMPLES section).\n\n"
+                                "This Sample Manager still works, as a fallback, on the same Drive library — but types, "
+                                "tags and History you change here aren't seen in Studio Manager, or the other way round.")
     w.updates.start()           # checks GitHub for a new version, as set in Help ▾ › Update settings
     return app.exec()
 
